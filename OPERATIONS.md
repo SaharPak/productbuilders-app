@@ -137,6 +137,8 @@ To make a user an admin:
 UPDATE profiles SET is_admin = true WHERE handle = '<your_handle>';
 ```
 
+Run this in the Supabase SQL editor. The API rejects any change to `is_admin`, including from existing admins.
+
 The admin panel at `/admin` allows:
 - Hiding/showing/removing products
 - Manually triggering demo day snapshots

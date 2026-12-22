@@ -60,6 +60,7 @@ npm install
    - `supabase/migrations/001_initial_schema.sql`
    - `supabase/migrations/002_demo_type_and_guided_fields.sql`
    - `supabase/migrations/003_admin_read_all_products.sql`
+   - `supabase/migrations/007_protect_admin_and_moderation_fields.sql`
 3. Enable **Google OAuth** (optional) under Authentication, Providers, Google.
 4. Create a public **Storage bucket** named `product-images`.
 
