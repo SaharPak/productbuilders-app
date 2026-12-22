@@ -19,7 +19,11 @@ alter table public.products
   add column audience text check (char_length(audience) <= 300);
 
 -- Update the view to include new columns (demo_type, demo_week, demo_language, problem, audience)
-create or replace view public.product_with_counts as
+-- "create or replace view" can only add columns at the end, and p.* puts these before
+-- vote_count, so the view has to be dropped first.
+drop view if exists public.product_with_counts;
+
+create view public.product_with_counts as
 select
   p.*,
   coalesce(v.vote_count, 0)::int as vote_count,
@@ -40,3 +44,6 @@ left join (
 ) c on c.product_id = p.id
 left join public.profiles pr on pr.id = p.builder_id
 where p.status = 'live';
+
+-- Dropping the view also drops its grants.
+grant select on public.product_with_counts to anon, authenticated, service_role;
